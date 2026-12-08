@@ -308,21 +308,18 @@ The tap uses HTTP Basic authentication together with the UKG Pro customer API ke
 
 1. Install
 
-    Clone this repository, and then install using setup.py. We recommend using a virtualenv:
+    From the root of this repository, create a virtual environment and install the tap:
 
     ```bash
-    > virtualenv -p python3 venv
-    > source venv/bin/activate
-    > python setup.py install
-    OR
-    > cd .../tap-ukg-pro-ultipro
-    > pip install -e .
+    python3 -m venv venv
+    source venv/bin/activate
+    python -m pip install -e .
     ```
 2. Dependent libraries. The following dependent libraries were installed.
     ```bash
-    > pip install singer-python
-    > pip install target-stitch
-    > pip install target-json
+    pip install singer-python
+    pip install target-stitch
+    pip install target-json
 
     ```
     - [singer-tools](https://github.com/singer-io/singer-tools)
@@ -371,27 +368,26 @@ The tap uses HTTP Basic authentication together with the UKG Pro customer API ke
 
 5. Run the Tap in Sync Mode (with catalog) and [write out to state file](https://github.com/singer-io/getting-started/blob/master/docs/RUNNING_AND_DEVELOPING.md#running-a-singer-tap-with-a-singer-target)
 
-    For Sync mode:
+    To inspect the tap's Singer messages without a target:
     ```bash
-    > tap-ukg-pro-ultipro --config tap_config.json --catalog catalog.json > state.json
-    > tail -1 state.json > state.json.tmp && mv state.json.tmp state.json
+    tap-ukg-pro-ultipro --config config.json --catalog catalog.json > messages.jsonl
     ```
     To load to json files to verify outputs:
     ```bash
-    > tap-ukg-pro-ultipro --config tap_config.json --catalog catalog.json | target-json > state.json
-    > tail -1 state.json > state.json.tmp && mv state.json.tmp state.json
+    tap-ukg-pro-ultipro --config config.json --catalog catalog.json | target-json > state.json
+    tail -1 state.json > state.json.tmp && mv state.json.tmp state.json
     ```
     To pseudo-load to [Stitch Import API](https://github.com/singer-io/target-stitch) with dry run:
     ```bash
-    > tap-ukg-pro-ultipro --config tap_config.json --catalog catalog.json | target-stitch --config target_config.json --dry-run > state.json
-    > tail -1 state.json > state.json.tmp && mv state.json.tmp state.json
+    tap-ukg-pro-ultipro --config config.json --catalog catalog.json | target-stitch --config target_config.json --dry-run > state.json
+    tail -1 state.json > state.json.tmp && mv state.json.tmp state.json
     ```
 
 6. Test the Tap
     While developing the UKG Pro tap, the following utilities were run in accordance with Singer.io best practices:
     Pylint to improve [code quality](https://github.com/singer-io/getting-started/blob/master/docs/BEST_PRACTICES.md#code-quality):
     ```bash
-    > pylint tap_ukg_pro_ultipro -d missing-docstring -d logging-format-interpolation -d too-many-locals -d too-many-arguments
+    pylint tap_ukg_pro_ultipro -d missing-docstring -d logging-format-interpolation -d too-many-locals -d too-many-arguments
     ```
     Pylint test resulted in the following score:
     ```bash
@@ -400,8 +396,8 @@ The tap uses HTTP Basic authentication together with the UKG Pro customer API ke
 
     To [check the tap](https://github.com/singer-io/singer-tools#singer-check-tap) and verify working:
     ```bash
-    > tap_ukg_pro_ultipro --config tap_config.json --catalog catalog.json | singer-check-tap > state.json
-    > tail -1 state.json > state.json.tmp && mv state.json.tmp state.json
+    tap-ukg-pro-ultipro --config config.json --catalog catalog.json | singer-check-tap > state.json
+    tail -1 state.json > state.json.tmp && mv state.json.tmp state.json
     ```
 
     #### Unit Tests
